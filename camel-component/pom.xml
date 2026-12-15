@@ -28,7 +28,7 @@
 
         <mysql.init.timeout>30000</mysql.init.timeout>
 
-        <version.camel>4.0.0-M3</version.camel>
+        <version.camel>4.24.0</version.camel>
         <version.plugin.docker>0.31.0</version.plugin.docker>
         <version.plugin.shade>3.2.1</version.plugin.shade>
     </properties>
@@ -40,6 +40,38 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Kafka Connect, which comes in with the Debezium engine, brings in a mix of Jetty versions -->
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-bom</artifactId>
+                <version>12.0.42</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty.ee10</groupId>
+                <artifactId>jetty-ee10-bom</artifactId>
+                <version>12.0.42</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>at.yawk.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>1.16.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.12</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${version.jackson}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
@@ -48,19 +80,12 @@
             <dependency>
                 <groupId>org.apache.kafka</groupId>
                 <artifactId>kafka-clients</artifactId>
-                <version>3.9.2</version>
-            </dependency>
-            <dependency>
-                <groupId>io.debezium</groupId>
-                <artifactId>debezium-bom</artifactId>
-                <version>2.5.4.Final</version>
-                <type>pom</type>
-                <scope>import</scope>
+                <version>${version.kafka}</version>
             </dependency>
             <dependency>
                 <groupId>org.infinispan</groupId>
                 <artifactId>infinispan-bom</artifactId>
-                <version>14.0.20.Final</version>
+                <version>16.3.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -75,6 +100,14 @@
                 <groupId>org.apache.camel</groupId>
                 <artifactId>camel-bom</artifactId>
                 <version>${version.camel}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- After the Quarkus BOM: Debezium's BOM also manages Jandex, which Quarkus' build needs at its own version -->
+            <dependency>
+                <groupId>io.debezium</groupId>
+                <artifactId>debezium-bom</artifactId>
+                <version>${version.debezium}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

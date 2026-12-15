@@ -13,11 +13,11 @@ There are two applications:
 1. The _event-source_, that persists random orders in a MySQL database (simulates 'real' business)
 
 2. The _aggregator_ consumes the messages from the Kafka topics and publishes new orders via a GraphQL API.
-   The _aggregator_ is a web app deployed to Thorntail.
+   The _aggregator_ is a Quarkus application.
 
 ## Preparations
 
-Build data generator application and aggregator application:
+Build data generator application and aggregator application (use JDK 21 or later):
 
 ```shell
 mvn clean install -f event-source/pom.xml
@@ -39,7 +39,7 @@ curl -i -X POST -H "Accept:application/json" -H  "Content-Type:application/json"
 
 # Consume messages using GraphiQL
 
-Once you see the message "Thorntail is Ready" in the logs, open the following URL in your browser: http://localhost:8079/graphiql.
+Once you see the message "Listening on: http://0.0.0.0:8079" in the logs, open the following URL in your browser: http://localhost:8079/graphiql.
 
 It opens [GraphiQL](https://github.com/graphql/graphiql), a GraphQL API Browser.
 
@@ -118,7 +118,7 @@ Build the application:
 mvn clean package -f ws-client/pom.xml
 ```
 
-Run the application (default configuration):
+Run the application (default configuration; it needs Java 21 or later):
 
 ```shell
 java -jar ws-client/target/ws-client-jar-with-dependencies.jar
@@ -158,5 +158,5 @@ docker-compose --env-file ../.env up --build connect event-source
 
 (or run all services as described and then `docker-compose down aggregator`)
 
-3. Run the aggregator from you IDE by running the class `org.wildfly.swarm.Swarm` from the `aggregator` project.
+3. Run the aggregator from you IDE with `mvn quarkus:dev -f aggregator/pom.xml`.
    Set the env variables `KAFKA_SERVICE_HOST` to <YOUR HOST IP> and `KAFKA_SERVICE_PORT` to `9092`
